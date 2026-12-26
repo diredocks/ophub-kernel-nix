@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import base64
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from functools import partial
 import hashlib
 import http.client
 import json
@@ -373,9 +374,15 @@ def main() -> int:
     tasks = [
         (
             key,
-            lambda k=key, s=s, t=t, b=b, c=state["prebuilt"].get(
-                k, {}
-            ): update_one_prebuilt(k, s, t, b, releases[t], c),
+            partial(
+                update_one_prebuilt,
+                key,
+                s,
+                t,
+                b,
+                releases[t],
+                state["prebuilt"].get(key, {}),
+            ),
         )
         for key, (s, t, b) in sorted(prebuilt_items.items())
         if t in releases
@@ -388,9 +395,13 @@ def main() -> int:
     tasks = [
         (
             key,
-            lambda k=key, o=o, r=r, c=state["source"].get(
-                k, {}
-            ): update_one_source(k, o, r, c),
+            partial(
+                update_one_source,
+                key,
+                o,
+                r,
+                state["source"].get(key, {}),
+            ),
         )
         for key, (o, r) in sorted(source_items.items())
     ]
