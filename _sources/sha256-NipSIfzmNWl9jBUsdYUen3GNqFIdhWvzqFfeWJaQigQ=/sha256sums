@@ -1,0 +1,6 @@
+a3c3cd01c3c40cffc4a3ed4c76a1b993e635ed2ba9c71a7dc0f69cbe9a2e59c2  boot-6.18.71-flippy-95+.tar.gz
+81c9a3fc0a5f9979183adaebfb5eab1baccf617ebb3d0779b249194913f42489  dtb-allwinner-6.18.71-flippy-95+.tar.gz
+b69c27756cd62d9246885f16327a4b3e877ead5bcecaec562cd475b26f6617df  dtb-amlogic-6.18.71-flippy-95+.tar.gz
+084d0222c79753fce9fb02702304009d45a8c94fc104ba92d8e38d8b3385212c  dtb-rockchip-6.18.71-flippy-95+.tar.gz
+c77c6cc484f5d019e155c7bd332bb52d58306ccc431d9c787b8814f899fc9112  header-6.18.71-flippy-95+.tar.gz
+dbb5e27516d9937d61724459bb6be6e691c0f8d0cf0a744ddb1f84fbfd8abc81  modules-6.18.71-flippy-95+.tar.gz
