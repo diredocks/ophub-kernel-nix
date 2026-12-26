@@ -1,0 +1,87 @@
+{
+    "ophub-kernel-configs": {
+        "cargoLock": null,
+        "date": "2026-12-21",
+        "extract": {
+            "kernel-config/release/rk3588/config-5.10": "sha256-Vg+uRfQSDlmNCMp5loxWmuMuOf7Rg24ZCjjpJdiBVrY=/kernel-config/release/rk3588/config-5.10",
+            "kernel-config/release/rk3588/config-6.1": "sha256-Vg+uRfQSDlmNCMp5loxWmuMuOf7Rg24ZCjjpJdiBVrY=/kernel-config/release/rk3588/config-6.1",
+            "kernel-config/release/rk3588/config-6.12": "sha256-Vg+uRfQSDlmNCMp5loxWmuMuOf7Rg24ZCjjpJdiBVrY=/kernel-config/release/rk3588/config-6.12",
+            "kernel-config/release/rk35xx/config-5.10": "sha256-Vg+uRfQSDlmNCMp5loxWmuMuOf7Rg24ZCjjpJdiBVrY=/kernel-config/release/rk35xx/config-5.10",
+            "kernel-config/release/rk35xx/config-6.1": "sha256-Vg+uRfQSDlmNCMp5loxWmuMuOf7Rg24ZCjjpJdiBVrY=/kernel-config/release/rk35xx/config-6.1",
+            "kernel-config/release/rk35xx/config-6.12": "sha256-Vg+uRfQSDlmNCMp5loxWmuMuOf7Rg24ZCjjpJdiBVrY=/kernel-config/release/rk35xx/config-6.12",
+            "kernel-config/release/s905x4/config-6.18": "sha256-Vg+uRfQSDlmNCMp5loxWmuMuOf7Rg24ZCjjpJdiBVrY=/kernel-config/release/s905x4/config-6.18",
+            "kernel-config/release/stable/config-5.10": "sha256-Vg+uRfQSDlmNCMp5loxWmuMuOf7Rg24ZCjjpJdiBVrY=/kernel-config/release/stable/config-5.10",
+            "kernel-config/release/stable/config-5.15": "sha256-Vg+uRfQSDlmNCMp5loxWmuMuOf7Rg24ZCjjpJdiBVrY=/kernel-config/release/stable/config-5.15",
+            "kernel-config/release/stable/config-5.4": "sha256-Vg+uRfQSDlmNCMp5loxWmuMuOf7Rg24ZCjjpJdiBVrY=/kernel-config/release/stable/config-5.4",
+            "kernel-config/release/stable/config-6.1": "sha256-Vg+uRfQSDlmNCMp5loxWmuMuOf7Rg24ZCjjpJdiBVrY=/kernel-config/release/stable/config-6.1",
+            "kernel-config/release/stable/config-6.12": "sha256-Vg+uRfQSDlmNCMp5loxWmuMuOf7Rg24ZCjjpJdiBVrY=/kernel-config/release/stable/config-6.12",
+            "kernel-config/release/stable/config-6.18": "sha256-Vg+uRfQSDlmNCMp5loxWmuMuOf7Rg24ZCjjpJdiBVrY=/kernel-config/release/stable/config-6.18",
+            "kernel-config/release/stable/config-6.6": "sha256-Vg+uRfQSDlmNCMp5loxWmuMuOf7Rg24ZCjjpJdiBVrY=/kernel-config/release/stable/config-6.6"
+        },
+        "name": "ophub-kernel-configs",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "deepClone": false,
+            "fetchSubmodules": false,
+            "leaveDotGit": false,
+            "name": null,
+            "owner": "ophub",
+            "repo": "kernel",
+            "rev": "e725faf190418088afb05e8ac25d35481204cac3",
+            "sha256": "sha256-Vg+uRfQSDlmNCMp5loxWmuMuOf7Rg24ZCjjpJdiBVrY=",
+            "sparseCheckout": [],
+            "type": "github"
+        },
+        "version": "e725faf190418088afb05e8ac25d35481204cac3"
+    },
+    "prebuilt-stable-6_12": {
+        "cargoLock": null,
+        "date": null,
+        "extract": {
+            "sha256sums": "sha256-zBjDVkMkoXkki03nOiulPw3jKvygb6_p6zuDyxwT8lo=/sha256sums"
+        },
+        "name": "prebuilt-stable-6_12",
+        "passthru": {
+            "branch": "6.12",
+            "kind": "prebuilt",
+            "releaseTag": "kernel_stable",
+            "series": "stable"
+        },
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-zBjDVkMkoXkki03nOiulPw3jKvygb6/p6zuDyxwT8lo=",
+            "type": "url",
+            "url": "https://github.com/ophub/kernel/releases/download/kernel_stable/6.12.123.tar.gz"
+        },
+        "version": "6.12.123"
+    },
+    "source-ophub-6_12": {
+        "cargoLock": null,
+        "date": "2026-12-20",
+        "extract": {
+            "Makefile": "sha256-ll26+xL0qXUGzEmI+KF1CkkwXbxarbcBfzEG8jmVof0=/Makefile"
+        },
+        "name": "source-ophub-6_12",
+        "passthru": {
+            "kind": "source",
+            "owner": "ophub",
+            "repo": "linux-6.12.y"
+        },
+        "pinned": false,
+        "src": {
+            "deepClone": false,
+            "fetchSubmodules": false,
+            "leaveDotGit": false,
+            "name": null,
+            "owner": "ophub",
+            "repo": "linux-6.12.y",
+            "rev": "9a91fac1f1291687e1bd23864fab956212806988",
+            "sha256": "sha256-ll26+xL0qXUGzEmI+KF1CkkwXbxarbcBfzEG8jmVof0=",
+            "sparseCheckout": [],
+            "type": "github"
+        },
+        "version": "9a91fac1f1291687e1bd23864fab956212806988"
+    }
+}

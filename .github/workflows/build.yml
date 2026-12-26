@@ -1,0 +1,81 @@
+name: Build and Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "Single package attribute to build (leave empty for default matrix)"
+        required: false
+        default: ""
+        type: string
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Flake check
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.set-matrix.outputs.matrix }}
+      has_targets: ${{ steps.set-matrix.outputs.has_targets }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Install Nix
+        uses: cachix/install-nix-action@v32
+        with:
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+
+      - name: Run nix flake check
+        run: nix flake check --no-build
+
+      - name: Prepare build matrix
+        id: set-matrix
+        run: |
+          if [[ -n "${{ inputs.target }}" ]]; then
+            MATRIX=$(jq -nc --arg t "${{ inputs.target }}" '{ target: [$t] }')
+          else
+            WANTED='["linux-stable-6_12-bin","linux-stable-6_12","linux-flippy-6_12-bin","linux-rk35xx-6_12-bin","linux-rk3588-6_12-bin","linux-s905x4-6_18-bin"]'
+            AVAIL=$(nix eval --json .#packages.aarch64-linux --apply builtins.attrNames)
+            MATRIX=$(jq -nc --argjson w "$WANTED" --argjson a "$AVAIL" '{ target: [$w[] | select(. as $x | $a | index($x))] }')
+          fi
+          COUNT=$(jq '.target | length' <<< "$MATRIX")
+          echo "matrix=${MATRIX}" >> "$GITHUB_OUTPUT"
+          echo "has_targets=$([[ $COUNT -gt 0 ]] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+
+  build:
+    name: Build ${{ matrix.target }}
+    needs: check
+    if: ${{ needs.check.outputs.has_targets == 'true' }}
+    runs-on: ubuntu-24.04-arm
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.check.outputs.matrix) }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Install Nix
+        uses: cachix/install-nix-action@v32
+        with:
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+
+      - name: Setup Cachix
+        if: ${{ vars.CACHIX_NAME != '' }}
+        env:
+          CACHIX_AUTH_TOKEN: ${{ secrets.CACHIX_AUTH_TOKEN }}
+        uses: cachix/cachix-action@v18
+        with:
+          name: ${{ vars.CACHIX_NAME }}
+          authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
+
+      - name: Build ${{ matrix.target }}
+        run: nix build --no-link --print-build-logs ".#${{ matrix.target }}"

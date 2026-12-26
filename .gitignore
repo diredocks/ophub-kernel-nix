@@ -1,0 +1,15 @@
+# Nix build outputs
+/result
+/result-*
+
+# nvfetcher local secrets / cache / manually generated config
+# (`_sources/` must stay tracked because Nix flakes require it.)
+keyfile.toml
+.shake/
+/nvfetcher.toml
+
+# direnv / editor / OS artifacts
+.direnv/
+.envrc.local
+*~
+.DS_Store
