@@ -2,7 +2,7 @@
 # `nvfetcher.toml` is generated directly from this file by `pkgs/nvfetcher-toml.nix`.
 let
   verToAttr = builtins.replaceStrings ["."] ["_"];
-  mainlineVersions = ["5.4" "5.10" "5.15" "6.1" "6.6" "6.12" "6.18"];
+  mainlineVersions = ["6.1" "6.6" "6.12" "6.18"];
 
   mkMainline = owner: localVersion:
     builtins.listToAttrs (map (ver: {
@@ -20,11 +20,6 @@ let
       mainlineVersions);
 
   rockchipSources = {
-    "5.10" = {
-      key = "source-ophub-5_10-rk35xx";
-      owner = "ophub";
-      repo = "linux-5.10.y-rk35xx";
-    };
     "6.1" = {
       key = "source-ophub-6_1-rockchip";
       owner = "ophub";

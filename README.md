@@ -6,10 +6,10 @@ Nix flake providing all [ophub/kernel](https://github.com/ophub/kernel) series a
 
 | Series | Versions | Devices |
 | --- | --- | --- |
-| `stable` | `5.4`, `5.10`, `5.15`, `6.1`, `6.6`, `6.12`*, `6.18` | Amlogic / Allwinner / Rockchip |
-| `flippy` | `5.4`, `5.10`, `5.15`, `6.1`, `6.6`, `6.12`*, `6.18` | Amlogic / Allwinner / Rockchip |
-| `rk35xx` | `5.10`, `6.1`, `6.12`* | Rockchip RK3528 / RK3566 / RK3568 |
-| `rk3588` | `5.10`, `6.1`, `6.12`* | Rockchip RK3588 |
+| `stable` | `6.1`, `6.6`, `6.12`*, `6.18` | Amlogic / Allwinner / Rockchip |
+| `flippy` | `6.1`, `6.6`, `6.12`*, `6.18` | Amlogic / Allwinner / Rockchip |
+| `rk35xx` | `6.1`, `6.12`* | Rockchip RK3528 / RK3566 / RK3568 |
+| `rk3588` | `6.1`, `6.12`* | Rockchip RK3588 |
 | `s905x4` | `6.18`*, `7.3` (prebuilt only) | Amlogic S905X4 |
 
 `*` = default version for that series.
