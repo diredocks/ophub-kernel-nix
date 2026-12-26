@@ -80,7 +80,7 @@ lib.makeOverridable (
         done
 
         # fail at build time, not at boot
-        find "$out/dtbs" -name '*.dtb' | grep -q .
+        test -n "$(find "$out/dtbs" -name '*.dtb' -print -quit)"
         test -f "$out/lib/modules/${modDirVersion}/modules.dep"
 
         runHook postInstall
