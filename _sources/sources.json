@@ -143,6 +143,33 @@
     }
   },
   "source": {
+    "source-amakergame-6_18": {
+      "date": "2026-11-20",
+      "hash": "sha256-fxYOvKKtrgTp3bYmSvi1P7eznaivEsS3CMzNpausKJQ=",
+      "owner": "AmakerGame",
+      "repo": "linux-6.18.y",
+      "rev": "aa69b89ea54f1ec5b9cfc67a0ef429f202d258a1",
+      "url": "https://github.com/AmakerGame/linux-6.18.y/archive/aa69b89ea54f1ec5b9cfc67a0ef429f202d258a1.tar.gz",
+      "version": "6.18.64"
+    },
+    "source-ophub-6_1": {
+      "date": "2026-12-20",
+      "hash": "sha256-z1COTlBayE7d35OcJ+JhqOS5lnt7uvGezY26FVkQGIw=",
+      "owner": "ophub",
+      "repo": "linux-6.1.y",
+      "rev": "304dad698eb8ebc3ff450979c2d94cac36991b14",
+      "url": "https://github.com/ophub/linux-6.1.y/archive/304dad698eb8ebc3ff450979c2d94cac36991b14.tar.gz",
+      "version": "6.1.196"
+    },
+    "source-ophub-6_1-rockchip": {
+      "date": "2026-12-17",
+      "hash": "sha256-5NZLtRJFC5x7CdD2NAPkal8JqdCQOYa6YCqwzAYCtq8=",
+      "owner": "ophub",
+      "repo": "linux-6.1.y-rockchip",
+      "rev": "885e0bf86ec2e871e9bc612cd17a595b7d22d419",
+      "url": "https://github.com/ophub/linux-6.1.y-rockchip/archive/885e0bf86ec2e871e9bc612cd17a595b7d22d419.tar.gz",
+      "version": "6.1.174"
+    },
     "source-ophub-6_12": {
       "date": "2026-12-20",
       "hash": "sha256-H5nAwarXXfqZP1P9mwuEnjDqJj5qjbiiTGUmpWLKFBc=",
@@ -151,6 +178,69 @@
       "rev": "9a91fac1f1291687e1bd23864fab956212806988",
       "url": "https://github.com/ophub/linux-6.12.y/archive/9a91fac1f1291687e1bd23864fab956212806988.tar.gz",
       "version": "6.12.123"
+    },
+    "source-ophub-6_12-rockchip": {
+      "date": "2026-12-26",
+      "hash": "sha256-RIIpAmU3T7oKhbfVKqef4+ARqYqWJPR9rzKK/nyWxzI=",
+      "owner": "ophub",
+      "repo": "linux-6.12.y-rockchip",
+      "rev": "589beaea851ee5d7c58781daf157f93365c1fa8c",
+      "url": "https://github.com/ophub/linux-6.12.y-rockchip/archive/589beaea851ee5d7c58781daf157f93365c1fa8c.tar.gz",
+      "version": "6.12.81"
+    },
+    "source-ophub-6_18": {
+      "date": "2026-12-26",
+      "hash": "sha256-+zKIIoNbhwX8WnGgoCrPhxG4SUh0gdzRrk9+t1ZSJSg=",
+      "owner": "ophub",
+      "repo": "linux-6.18.y",
+      "rev": "058b10163d558eb9797be0e63908b82a1127447d",
+      "url": "https://github.com/ophub/linux-6.18.y/archive/058b10163d558eb9797be0e63908b82a1127447d.tar.gz",
+      "version": "6.18.71"
+    },
+    "source-ophub-6_6": {
+      "date": "2026-12-20",
+      "hash": "sha256-i9zEW8fhpUdOiFgP3TJWwKzw+LGm6Dk3Ev3yaatFlTs=",
+      "owner": "ophub",
+      "repo": "linux-6.6.y",
+      "rev": "ce4469c8d6ed720ee3908cac54684af5e2b1b6c0",
+      "url": "https://github.com/ophub/linux-6.6.y/archive/ce4469c8d6ed720ee3908cac54684af5e2b1b6c0.tar.gz",
+      "version": "6.6.166"
+    },
+    "source-unifreq-6_1": {
+      "date": "2026-12-20",
+      "hash": "sha256-z1COTlBayE7d35OcJ+JhqOS5lnt7uvGezY26FVkQGIw=",
+      "owner": "unifreq",
+      "repo": "linux-6.1.y",
+      "rev": "304dad698eb8ebc3ff450979c2d94cac36991b14",
+      "url": "https://github.com/unifreq/linux-6.1.y/archive/304dad698eb8ebc3ff450979c2d94cac36991b14.tar.gz",
+      "version": "6.1.196"
+    },
+    "source-unifreq-6_12": {
+      "date": "2026-12-20",
+      "hash": "sha256-H5nAwarXXfqZP1P9mwuEnjDqJj5qjbiiTGUmpWLKFBc=",
+      "owner": "unifreq",
+      "repo": "linux-6.12.y",
+      "rev": "9a91fac1f1291687e1bd23864fab956212806988",
+      "url": "https://github.com/unifreq/linux-6.12.y/archive/9a91fac1f1291687e1bd23864fab956212806988.tar.gz",
+      "version": "6.12.123"
+    },
+    "source-unifreq-6_18": {
+      "date": "2026-12-24",
+      "hash": "sha256-+YVRlYsHCbCxQ65G3E3QyjGUvErsKQGpTFdSVt3Gb04=",
+      "owner": "unifreq",
+      "repo": "linux-6.18.y",
+      "rev": "c87d3a2dbb2799f630b348c1ed9c8830005c32a5",
+      "url": "https://github.com/unifreq/linux-6.18.y/archive/c87d3a2dbb2799f630b348c1ed9c8830005c32a5.tar.gz",
+      "version": "6.18.71"
+    },
+    "source-unifreq-6_6": {
+      "date": "2026-12-20",
+      "hash": "sha256-i9zEW8fhpUdOiFgP3TJWwKzw+LGm6Dk3Ev3yaatFlTs=",
+      "owner": "unifreq",
+      "repo": "linux-6.6.y",
+      "rev": "ce4469c8d6ed720ee3908cac54684af5e2b1b6c0",
+      "url": "https://github.com/unifreq/linux-6.6.y/archive/ce4469c8d6ed720ee3908cac54684af5e2b1b6c0.tar.gz",
+      "version": "6.6.166"
     }
   }
 }
