@@ -56,7 +56,9 @@ jobs:
           nix run .#update -- "${args[@]}"
 
       - name: Check flake
-        run: nix flake check --no-build
+        run: |
+          git add _sources
+          nix flake check --no-build
 
       - name: Create Pull Request
         uses: peter-evans/create-pull-request@v8
