@@ -23,7 +23,7 @@ Nix flake providing all [ophub/kernel](https://github.com/ophub/kernel) series a
 
 ## Usage
 
-### 1. NixOS Module (Recommended)
+### NixOS Module (Recommended)
 
 Add `ophub-kernel-nix` to your `flake.nix` inputs (omit `inputs.nixpkgs.follows` to preserve binary cache hits):
 
@@ -53,7 +53,7 @@ Import `inputs.ophub-kernel.nixosModules.default` and enable `boot.ophubKernel`:
 
 When `variant = "prebuilt"`, the module sets `boot.supportedFilesystems.zfs = lib.mkDefault false` and `boot.initrd.allowMissingModules = lib.mkDefault true`.
 
-### 2. Direct `legacyPackages`
+### Direct `legacyPackages`
 
 ```nix
 # Prebuilt
@@ -63,7 +63,7 @@ boot.kernelPackages = inputs.ophub-kernel.legacyPackages.${pkgs.stdenv.hostPlatf
 boot.kernelPackages = inputs.ophub-kernel.legacyPackages.${pkgs.stdenv.hostPlatform.system}.linux-stable-6_12;
 ```
 
-### 3. Overlay
+### Overlay
 
 ```nix
 nixpkgs.overlays = [inputs.ophub-kernel.overlays.default];
@@ -72,7 +72,7 @@ nixpkgs.overlays = [inputs.ophub-kernel.overlays.default];
 #   pkgs.ophubKernels.linuxPackages.linux-stable-6_12-bin
 ```
 
-### 4. Custom Builders via `lib`
+### Custom Builders via `lib`
 
 ```nix
 let
