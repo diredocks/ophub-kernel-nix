@@ -1,0 +1,156 @@
+{
+  "configs": {
+    "date": "2026-12-26",
+    "files": {
+      "kernel-config/release/rk3588/config-6.1": "configs/kernel-config/release/rk3588/config-6.1",
+      "kernel-config/release/rk3588/config-6.12": "configs/kernel-config/release/rk3588/config-6.12",
+      "kernel-config/release/rk35xx/config-6.1": "configs/kernel-config/release/rk35xx/config-6.1",
+      "kernel-config/release/rk35xx/config-6.12": "configs/kernel-config/release/rk35xx/config-6.12",
+      "kernel-config/release/s905x4/config-6.18": "configs/kernel-config/release/s905x4/config-6.18",
+      "kernel-config/release/stable/config-6.1": "configs/kernel-config/release/stable/config-6.1",
+      "kernel-config/release/stable/config-6.12": "configs/kernel-config/release/stable/config-6.12",
+      "kernel-config/release/stable/config-6.18": "configs/kernel-config/release/stable/config-6.18",
+      "kernel-config/release/stable/config-6.6": "configs/kernel-config/release/stable/config-6.6"
+    },
+    "rev": "0127a1e467510c48224f1ec55e8ffc2e71002e2d"
+  },
+  "prebuilt": {
+    "prebuilt-flippy-6_1": {
+      "branch": "6.1",
+      "hash": "sha256-NvZ9QpKDTVrhGkeiX9DaSuK3AB7zkml9kDMtsY9Fw6k=",
+      "modDirVersion": "6.1.163-flippy-94+o",
+      "releaseTag": "kernel_flippy",
+      "series": "flippy",
+      "url": "https://github.com/ophub/kernel/releases/download/kernel_flippy/6.1.163.tar.gz",
+      "version": "6.1.163"
+    },
+    "prebuilt-flippy-6_12": {
+      "branch": "6.12",
+      "hash": "sha256-iad08w79qf29AlSywI11JB+ZXXB4kBYQIqfXHGDgjGY=",
+      "modDirVersion": "6.12.123-flippy-95+o",
+      "releaseTag": "kernel_flippy",
+      "series": "flippy",
+      "url": "https://github.com/ophub/kernel/releases/download/kernel_flippy/6.12.123.tar.gz",
+      "version": "6.12.123"
+    },
+    "prebuilt-flippy-6_18": {
+      "branch": "6.18",
+      "hash": "sha256-NipSIfzmNWl9jBUsdYUen3GNqFIdhWvzqFfeWJaQigQ=",
+      "modDirVersion": "6.18.71-flippy-95+",
+      "releaseTag": "kernel_flippy",
+      "series": "flippy",
+      "url": "https://github.com/ophub/kernel/releases/download/kernel_flippy/6.18.71.tar.gz",
+      "version": "6.18.71"
+    },
+    "prebuilt-flippy-6_6": {
+      "branch": "6.6",
+      "hash": "sha256-H1vHqCxVPiGDHgRod2jmkwUnbQ/Gg52lnWiamsTuxgs=",
+      "modDirVersion": "6.6.124-flippy-94+",
+      "releaseTag": "kernel_flippy",
+      "series": "flippy",
+      "url": "https://github.com/ophub/kernel/releases/download/kernel_flippy/6.6.124.tar.gz",
+      "version": "6.6.124"
+    },
+    "prebuilt-rk3588-6_1": {
+      "branch": "6.1",
+      "hash": "sha256-WwPm7npoGFsm/cZYn/aeZgxGWEZ3BrxqGdIFnBM+s6w=",
+      "modDirVersion": "6.1.174-rk3588-ophub",
+      "releaseTag": "kernel_rk3588",
+      "series": "rk3588",
+      "url": "https://github.com/ophub/kernel/releases/download/kernel_rk3588/6.1.174.tar.gz",
+      "version": "6.1.174"
+    },
+    "prebuilt-rk3588-6_12": {
+      "branch": "6.12",
+      "hash": "sha256-GPRu5vea4AwO69uMuQG4NSWb7rS77Pzdw46U/Geefuo=",
+      "modDirVersion": "6.12.81-rk3588-ophub",
+      "releaseTag": "kernel_rk3588",
+      "series": "rk3588",
+      "url": "https://github.com/ophub/kernel/releases/download/kernel_rk3588/6.12.81.tar.gz",
+      "version": "6.12.81"
+    },
+    "prebuilt-rk35xx-6_1": {
+      "branch": "6.1",
+      "hash": "sha256-Cd558HmETRyBOkTBNDQ3OD3IUxVa1ydZew7dS97Vm7Q=",
+      "modDirVersion": "6.1.174-rk35xx-ophub",
+      "releaseTag": "kernel_rk35xx",
+      "series": "rk35xx",
+      "url": "https://github.com/ophub/kernel/releases/download/kernel_rk35xx/6.1.174.tar.gz",
+      "version": "6.1.174"
+    },
+    "prebuilt-rk35xx-6_12": {
+      "branch": "6.12",
+      "hash": "sha256-lkhIW3WrIUC2d8uwGfw9/0gPcntmjHTK8sn+vHSEPd0=",
+      "modDirVersion": "6.12.81-rk35xx-ophub",
+      "releaseTag": "kernel_rk35xx",
+      "series": "rk35xx",
+      "url": "https://github.com/ophub/kernel/releases/download/kernel_rk35xx/6.12.81.tar.gz",
+      "version": "6.12.81"
+    },
+    "prebuilt-s905x4-6_18": {
+      "branch": "6.18",
+      "hash": "sha256-Z1k+aos0frHjZ0Uu8AsSG7ofQxw1Wvhj9P3Z9ru7R9Y=",
+      "modDirVersion": "6.18.64-meson64",
+      "releaseTag": "kernel_s905x4",
+      "series": "s905x4",
+      "url": "https://github.com/ophub/kernel/releases/download/kernel_s905x4/6.18.64.tar.gz",
+      "version": "6.18.64"
+    },
+    "prebuilt-s905x4-7_3": {
+      "branch": "7.3",
+      "hash": "sha256-5e2lezpJTeEcEYOR/4GAZnqODziVLZwoqa3Paij4CU8=",
+      "modDirVersion": "7.3.9-meson64",
+      "releaseTag": "kernel_s905x4",
+      "series": "s905x4",
+      "url": "https://github.com/ophub/kernel/releases/download/kernel_s905x4/7.3.9.tar.gz",
+      "version": "7.3.9"
+    },
+    "prebuilt-stable-6_1": {
+      "branch": "6.1",
+      "hash": "sha256-uHp6i9/CyGjAUpKvoiVmbP9UhnwTDQjOkQ5YFEnAp1Y=",
+      "modDirVersion": "6.1.196-ophub",
+      "releaseTag": "kernel_stable",
+      "series": "stable",
+      "url": "https://github.com/ophub/kernel/releases/download/kernel_stable/6.1.196.tar.gz",
+      "version": "6.1.196"
+    },
+    "prebuilt-stable-6_12": {
+      "branch": "6.12",
+      "hash": "sha256-zBjDVkMkoXkki03nOiulPw3jKvygb6/p6zuDyxwT8lo=",
+      "modDirVersion": "6.12.123-ophub",
+      "releaseTag": "kernel_stable",
+      "series": "stable",
+      "url": "https://github.com/ophub/kernel/releases/download/kernel_stable/6.12.123.tar.gz",
+      "version": "6.12.123"
+    },
+    "prebuilt-stable-6_18": {
+      "branch": "6.18",
+      "hash": "sha256-L4gsjjMdUyAkdU2yelxhk0eZzzU5WQ/zvFEEUE36ksQ=",
+      "modDirVersion": "6.18.71-ophub",
+      "releaseTag": "kernel_stable",
+      "series": "stable",
+      "url": "https://github.com/ophub/kernel/releases/download/kernel_stable/6.18.71.tar.gz",
+      "version": "6.18.71"
+    },
+    "prebuilt-stable-6_6": {
+      "branch": "6.6",
+      "hash": "sha256-aZjsl0GY2nv0Im+vUOQmhSFzPu9e0H0+y/4BRYjkelw=",
+      "modDirVersion": "6.6.166-ophub",
+      "releaseTag": "kernel_stable",
+      "series": "stable",
+      "url": "https://github.com/ophub/kernel/releases/download/kernel_stable/6.6.166.tar.gz",
+      "version": "6.6.166"
+    }
+  },
+  "source": {
+    "source-ophub-6_12": {
+      "date": "2026-12-20",
+      "hash": "sha256-H5nAwarXXfqZP1P9mwuEnjDqJj5qjbiiTGUmpWLKFBc=",
+      "owner": "ophub",
+      "repo": "linux-6.12.y",
+      "rev": "9a91fac1f1291687e1bd23864fab956212806988",
+      "url": "https://github.com/ophub/linux-6.12.y/archive/9a91fac1f1291687e1bd23864fab956212806988.tar.gz",
+      "version": "6.12.123"
+    }
+  }
+}

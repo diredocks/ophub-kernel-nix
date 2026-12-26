@@ -1,5 +1,5 @@
 # Single source of truth for all official ophub kernel series.
-# `nvfetcher.toml` is generated directly from this file by `pkgs/nvfetcher-toml.nix`.
+# `scripts/update.py` reads this file (exported to JSON by `flake.nix`).
 let
   verToAttr = builtins.replaceStrings ["."] ["_"];
   mainlineVersions = ["6.1" "6.6" "6.12" "6.18"];

@@ -1,6 +1,6 @@
 # ophub-kernel-nix
 
-Nix flake providing all [ophub/kernel](https://github.com/ophub/kernel) series as both prebuilt (`-bin`, no `dev` output) and source-built kernels, exposed for `aarch64-linux` (native) and `x86_64-linux` (cross). Upstream pins and configs are managed by [nvfetcher](https://github.com/berberman/nvfetcher) from [`series.nix`](./series.nix).
+Nix flake providing all [ophub/kernel](https://github.com/ophub/kernel) series as both prebuilt (`-bin`, no `dev` output) and source-built kernels, exposed for `aarch64-linux` (native) and `x86_64-linux` (cross). Upstream pins and configs are updated by [`scripts/update.py`](./scripts/update.py) from [`series.nix`](./series.nix).
 
 ## Supported Series
 
@@ -97,9 +97,9 @@ in
 ## Updating Pins
 
 ```sh
-nix run .#update -- --keep-going
-nix run .#update -- -f 'ophub-kernel-configs|prebuilt-stable-6_12|source-ophub-6_12' --keep-old
-nix build .#nvfetcher-toml && cat result
+nix run .#update
+nix run .#update -- -f '^configs$|^prebuilt-'
+nix run .#update -- -f 'configs|prebuilt-stable-6_12|source-ophub-6_12'
 ```
 
 `ophub/kernel` drops old patch releases over time, so cache built outputs (e.g. Cachix) if you need older pins to stay reproducible.

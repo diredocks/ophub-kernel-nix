@@ -1,4 +1,4 @@
-# Builds a flat attrset of all ophub kernels from ../series.nix and ../_sources/generated.nix.
+# Builds a flat attrset of all ophub kernels from ../series.nix and ../_sources/sources.json.
 {
   pkgs,
   lib ? pkgs.lib,
@@ -8,62 +8,47 @@
   mkSource = pkgs.callPackage ./mk-source.nix {};
 
   seriesPins = import ../series.nix;
-  sources = pkgs.callPackage ../_sources/generated.nix {};
-  configFiles = (sources.ophub-kernel-configs or {}).extract or {};
+  sources =
+    if builtins.pathExists ../_sources/sources.json
+    then builtins.fromJSON (builtins.readFile ../_sources/sources.json)
+    else {};
+  configFiles = (sources.configs or {}).files or {};
+  prebuiltSources = sources.prebuilt or {};
+  sourceEntries = sources.source or {};
 
-  parseModDirVersion = path: let
-    lines = lib.splitString "\n" (builtins.readFile path);
-    matches = lib.filter (m: m != null) (map (l: lib.match ".*boot-([^[:space:]]+)\\.tar\\.gz[[:space:]]*" l) lines);
-  in
-    if matches == []
-    then throw "ophub-kernel-nix: failed to parse boot-*.tar.gz from ${toString path}"
-    else lib.elemAt (lib.head matches) 0;
-
-  parseMakefileVersion = path: let
-    lines = lib.splitString "\n" (builtins.readFile path);
-    getField = field: let
-      matches = lib.filter (m: m != null) (map (l: lib.match "^${field}[[:space:]]*=[[:space:]]*([^[:space:]]*).*" l) lines);
-    in
-      if matches == []
-      then ""
-      else lib.elemAt (builtins.head matches) 0;
-    major = getField "VERSION";
-    patchlevel = getField "PATCHLEVEL";
-    sublevel = getField "SUBLEVEL";
-    extra = getField "EXTRAVERSION";
-  in
-    assert major != "" && patchlevel != "" && sublevel != ""; "${major}.${patchlevel}.${sublevel}${extra}";
-
-  buildPrebuilt = series: releaseTag: verAttr: configFile: prebuiltSrc: let
-    modDirVersion = parseModDirVersion prebuiltSrc.extract.sha256sums;
-  in
+  buildPrebuilt = series: releaseTag: verAttr: configFile: prebuiltEntry:
     mkPrebuilt {
       pname = "linux-ophub-${series}-${verAttr}-bin";
-      inherit (prebuiltSrc) src version;
-      inherit modDirVersion configFile;
-      description = "Prebuilt ophub Linux kernel (${series} ${prebuiltSrc.version})";
+      src = pkgs.fetchurl {
+        inherit (prebuiltEntry) url hash;
+      };
+      inherit (prebuiltEntry) version modDirVersion;
+      inherit configFile;
+      description = "Prebuilt ophub Linux kernel (${series} ${prebuiltEntry.version})";
       passthru.ophub = {
-        inherit series releaseTag modDirVersion;
-        inherit (prebuiltSrc) version;
+        inherit series releaseTag;
+        inherit (prebuiltEntry) version modDirVersion;
         variant = "prebuilt";
       };
     };
 
   buildSource = series: verAttr: configFile: entry: srcEntry: let
-    version = parseMakefileVersion srcEntry.extract.Makefile;
     localVersion = entry.localVersion or "-ophub";
   in
     mkSource {
       pname = "linux-ophub-${series}-${verAttr}";
-      inherit (srcEntry) src;
-      inherit version configFile localVersion;
+      src = pkgs.fetchurl {
+        inherit (srcEntry) url hash;
+      };
+      inherit (srcEntry) version;
+      inherit configFile localVersion;
       description = "ophub Linux kernel built from source (${series}, ${entry.source.owner}/${entry.source.repo})";
       homepage = "https://github.com/${entry.source.owner}/${entry.source.repo}";
       passthru.ophub = {
-        inherit series version;
+        inherit series;
+        inherit (srcEntry) version rev;
         inherit (entry.source) owner repo;
-        rev = srcEntry.version;
-        modDirVersion = "${version}${localVersion}";
+        modDirVersion = "${srcEntry.version}${localVersion}";
         variant = "source";
       };
     };
@@ -71,18 +56,18 @@
   buildVersion = series: releaseTag: ver: entry: let
     verAttr = verToAttr ver;
     hasConfig = configFiles ? ${entry.config};
-    configFile = configFiles.${entry.config};
+    configFile = ../_sources + "/${configFiles.${entry.config}}";
 
-    prebuiltSrc = sources."prebuilt-${series}-${verAttr}" or {};
-    hasPrebuilt = hasConfig && prebuiltSrc ? src && (prebuiltSrc.extract or {}) ? sha256sums;
-
-    srcEntry = sources.${entry.source.key} or {};
-    hasSource = hasConfig && entry ? source && srcEntry ? src && (srcEntry.extract or {}) ? Makefile;
+    prebuiltEntry = prebuiltSources."prebuilt-${series}-${verAttr}" or null;
+    srcEntry =
+      if entry ? source
+      then sourceEntries.${entry.source.key} or null
+      else null;
   in
-    lib.optionalAttrs hasPrebuilt {
-      "linux-${series}-${verAttr}-bin" = buildPrebuilt series releaseTag verAttr configFile prebuiltSrc;
+    lib.optionalAttrs (hasConfig && prebuiltEntry != null) {
+      "linux-${series}-${verAttr}-bin" = buildPrebuilt series releaseTag verAttr configFile prebuiltEntry;
     }
-    // lib.optionalAttrs hasSource {
+    // lib.optionalAttrs (hasConfig && srcEntry != null) {
       "linux-${series}-${verAttr}" = buildSource series verAttr configFile entry srcEntry;
     };
 
