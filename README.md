@@ -9,7 +9,6 @@ Nix flake providing all [ophub/kernel](https://github.com/ophub/kernel) series a
 | `stable` | `6.1`, `6.6`, `6.12`*, `6.18` | Amlogic / Allwinner / Rockchip |
 | `rk35xx` | `6.1`, `6.12`* | Rockchip RK3528 / RK3566 / RK3568 |
 | `rk3588` | `6.1`, `6.12`* | Rockchip RK3588 |
-| `s905x4` | `6.18`*, `7.3` (prebuilt only) | Amlogic S905X4 |
 
 `*` = default version for that series.
 
@@ -43,7 +42,7 @@ Import `inputs.ophub-kernel.nixosModules.default` and enable `boot.ophubKernel`:
 
   boot.ophubKernel = {
     enable = true;
-    series = "stable";    # stable | rk35xx | rk3588 | s905x4
+    series = "stable";    # stable | rk35xx | rk3588
     version = "6.12";     # optional; defaults to the series' defaultVersion
     variant = "prebuilt"; # prebuilt | source
   };

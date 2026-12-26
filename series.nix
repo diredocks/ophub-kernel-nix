@@ -59,25 +59,4 @@ in {
     description = "Dedicated BSP kernels for Rockchip rk3588";
     versions = mkRockchip "rk3588";
   };
-
-  s905x4 = {
-    releaseTag = "kernel_s905x4";
-    defaultVersion = "6.18";
-    description = "Dedicated kernels for Amlogic s905x4";
-    versions = {
-      "6.18" = {
-        config = "kernel-config/release/s905x4/config-6.18";
-        source = {
-          key = "source-amakergame-6_18";
-          owner = "AmakerGame";
-          repo = "linux-6.18.y";
-        };
-        localVersion = "-meson64";
-      };
-      "7.3" = {
-        config = "kernel-config/release/s905x4/config-6.18";
-        localVersion = "-meson64";
-      };
-    };
-  };
 }

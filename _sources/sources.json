@@ -6,7 +6,6 @@
       "kernel-config/release/rk3588/config-6.12": "configs/kernel-config/release/rk3588/config-6.12",
       "kernel-config/release/rk35xx/config-6.1": "configs/kernel-config/release/rk35xx/config-6.1",
       "kernel-config/release/rk35xx/config-6.12": "configs/kernel-config/release/rk35xx/config-6.12",
-      "kernel-config/release/s905x4/config-6.18": "configs/kernel-config/release/s905x4/config-6.18",
       "kernel-config/release/stable/config-6.1": "configs/kernel-config/release/stable/config-6.1",
       "kernel-config/release/stable/config-6.12": "configs/kernel-config/release/stable/config-6.12",
       "kernel-config/release/stable/config-6.18": "configs/kernel-config/release/stable/config-6.18",
@@ -51,24 +50,6 @@
       "url": "https://github.com/ophub/kernel/releases/download/kernel_rk35xx/6.12.81.tar.gz",
       "version": "6.12.81"
     },
-    "prebuilt-s905x4-6_18": {
-      "branch": "6.18",
-      "hash": "sha256-Z1k+aos0frHjZ0Uu8AsSG7ofQxw1Wvhj9P3Z9ru7R9Y=",
-      "modDirVersion": "6.18.64-meson64",
-      "releaseTag": "kernel_s905x4",
-      "series": "s905x4",
-      "url": "https://github.com/ophub/kernel/releases/download/kernel_s905x4/6.18.64.tar.gz",
-      "version": "6.18.64"
-    },
-    "prebuilt-s905x4-7_3": {
-      "branch": "7.3",
-      "hash": "sha256-5e2lezpJTeEcEYOR/4GAZnqODziVLZwoqa3Paij4CU8=",
-      "modDirVersion": "7.3.9-meson64",
-      "releaseTag": "kernel_s905x4",
-      "series": "s905x4",
-      "url": "https://github.com/ophub/kernel/releases/download/kernel_s905x4/7.3.9.tar.gz",
-      "version": "7.3.9"
-    },
     "prebuilt-stable-6_1": {
       "branch": "6.1",
       "hash": "sha256-uHp6i9/CyGjAUpKvoiVmbP9UhnwTDQjOkQ5YFEnAp1Y=",
@@ -107,15 +88,6 @@
     }
   },
   "source": {
-    "source-amakergame-6_18": {
-      "date": "2026-11-20",
-      "hash": "sha256-fxYOvKKtrgTp3bYmSvi1P7eznaivEsS3CMzNpausKJQ=",
-      "owner": "AmakerGame",
-      "repo": "linux-6.18.y",
-      "rev": "aa69b89ea54f1ec5b9cfc67a0ef429f202d258a1",
-      "url": "https://github.com/AmakerGame/linux-6.18.y/archive/aa69b89ea54f1ec5b9cfc67a0ef429f202d258a1.tar.gz",
-      "version": "6.18.64"
-    },
     "source-ophub-6_1": {
       "date": "2026-12-20",
       "hash": "sha256-z1COTlBayE7d35OcJ+JhqOS5lnt7uvGezY26FVkQGIw=",
