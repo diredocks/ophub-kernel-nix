@@ -1,4 +1,4 @@
-# Builds ophub/unifreq/AmakerGame kernel sources using nixpkgs' linuxManualConfig,
+# Builds ophub/AmakerGame kernel sources using nixpkgs' linuxManualConfig,
 # reusing the same vendored .config baseline as the prebuilt variant.
 {
   lib,

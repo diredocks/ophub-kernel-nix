@@ -4,20 +4,19 @@ let
   verToAttr = builtins.replaceStrings ["."] ["_"];
   mainlineVersions = ["6.1" "6.6" "6.12" "6.18"];
 
-  mkMainline = owner: localVersion:
-    builtins.listToAttrs (map (ver: {
-        name = ver;
-        value = {
-          config = "kernel-config/release/stable/config-${ver}";
-          source = {
-            key = "source-${owner}-${verToAttr ver}";
-            inherit owner;
-            repo = "linux-${ver}.y";
-          };
-          inherit localVersion;
+  mkStable = builtins.listToAttrs (map (ver: {
+      name = ver;
+      value = {
+        config = "kernel-config/release/stable/config-${ver}";
+        source = {
+          key = "source-ophub-${verToAttr ver}";
+          owner = "ophub";
+          repo = "linux-${ver}.y";
         };
-      })
-      mainlineVersions);
+        localVersion = "-ophub";
+      };
+    })
+    mainlineVersions);
 
   rockchipSources = {
     "6.1" = {
@@ -44,14 +43,7 @@ in {
     releaseTag = "kernel_stable";
     defaultVersion = "6.12";
     description = "Mainline stable kernels with extra hardware support enabled by ophub (Amlogic/Allwinner/Rockchip)";
-    versions = mkMainline "ophub" "-ophub";
-  };
-
-  flippy = {
-    releaseTag = "kernel_flippy";
-    defaultVersion = "6.12";
-    description = "Mainline stable kernels maintained by flippy/unifreq (Amlogic/Allwinner/Rockchip)";
-    versions = mkMainline "unifreq" "-flippy";
+    versions = mkStable;
   };
 
   rk35xx = {
