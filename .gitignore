@@ -2,12 +2,11 @@
 /result
 /result-*
 
-# `_sources/` must stay tracked because Nix flakes require it.
-
-# Python / updater temporary files
-__pycache__/
-*.py[cod]
-_sources/*.tmp
+# nvfetcher local secrets / cache / manually generated config
+# (`_sources/` must stay tracked because Nix flakes require it.)
+keyfile.toml
+.shake/
+/nvfetcher.toml
 
 # direnv / editor / OS artifacts
 .direnv/

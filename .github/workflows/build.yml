@@ -42,7 +42,14 @@ jobs:
           if [[ -n "${{ inputs.target }}" ]]; then
             MATRIX=$(jq -nc --arg t "${{ inputs.target }}" '{ target: [$t] }')
           else
-            WANTED='["linux-stable-6_12-bin","linux-stable-6_12","linux-rk35xx-6_12-bin","linux-rk3588-6_12-bin"]'
+            WANTED=$(nix eval --json .#lib.series | jq -c '
+              [
+                to_entries[] |
+                (.value.defaultVersion | gsub("\\."; "_")) as $v |
+                "linux-\(.key)-\($v)-bin",
+                (if .key == "stable" then "linux-\(.key)-\($v)" else empty end)
+              ]
+            ')
             AVAIL=$(nix eval --json .#packages.aarch64-linux --apply builtins.attrNames)
             MATRIX=$(jq -nc --argjson w "$WANTED" --argjson a "$AVAIL" '{ target: [$w[] | select(. as $x | $a | index($x))] }')
           fi

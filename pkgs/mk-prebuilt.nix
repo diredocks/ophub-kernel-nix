@@ -1,6 +1,3 @@
-# Prebuilt ophub/kernel repackaged into the layout NixOS expects:
-# Image / config / System.map / dtbs/<family> / lib/modules/<modDirVersion>.
-# No `dev` output, so out-of-tree modules cannot be built against it.
 {
   lib,
   stdenvNoCC,
@@ -24,7 +21,6 @@ lib.makeOverridable (
         then null
         else {
           name = lib.elemAt set 0;
-          # CONFIG_X="str" -> str
           value = lib.removeSuffix "\"" (lib.removePrefix "\"" (lib.elemAt set 1));
         };
       opts = lib.listToAttrs (
@@ -47,7 +43,7 @@ lib.makeOverridable (
 
       dontConfigure = true;
       dontBuild = true;
-      dontFixup = true; # prebuilt: no strip / patchelf / broken-symlink check
+      dontFixup = true;
 
       installPhase = ''
         runHook preInstall
@@ -66,7 +62,6 @@ lib.makeOverridable (
         install -Dm644 "boot/System.map-${modDirVersion}" "$out/System.map"
 
         tar -xf "modules-${modDirVersion}.tar.gz" -C "$out/lib/modules" --no-same-owner --no-same-permissions
-        # dangling symlinks into ophub's build tree
         rm -f "$out/lib/modules/${modDirVersion}/build" "$out/lib/modules/${modDirVersion}/source"
         # nixpkgs' module aggregator expects this file to exist
         touch "$out/lib/modules/${modDirVersion}/modules.cer"
@@ -79,7 +74,6 @@ lib.makeOverridable (
           tar -xf "$dtb_tar" -C "$out/dtbs/$family" --no-same-owner --no-same-permissions
         done
 
-        # fail at build time, not at boot
         test -n "$(find "$out/dtbs" -name '*.dtb' -print -quit)"
         test -f "$out/lib/modules/${modDirVersion}/modules.dep"
 
@@ -98,8 +92,6 @@ lib.makeOverridable (
           # NixOS skips its `requiredKernelConfig` assertions for kernels that have
           # `features` (it assumes nixpkgs kernels).
           features = {};
-          # nixpkgs' kernel.config interface, parsed from the extracted .config
-          # without import-from-derivation.
           config = parseConfig configFile;
           isZen = false;
           isHardened = false;

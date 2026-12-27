@@ -1,22 +1,20 @@
-# Single source of truth for all official ophub kernel series.
-# `scripts/update.py` reads this file (exported to JSON by `flake.nix`).
 let
   verToAttr = builtins.replaceStrings ["."] ["_"];
   mainlineVersions = ["6.1" "6.6" "6.12" "6.18"];
 
-  mkStable = builtins.listToAttrs (map (ver: {
-      name = ver;
-      value = {
-        config = "kernel-config/release/stable/config-${ver}";
-        source = {
-          key = "source-ophub-${verToAttr ver}";
-          owner = "ophub";
-          repo = "linux-${ver}.y";
+  mkMainline = owner: localVersion:
+    builtins.listToAttrs (map (ver: {
+        name = ver;
+        value = {
+          source = {
+            key = "source-${owner}-${verToAttr ver}";
+            inherit owner;
+            repo = "linux-${ver}.y";
+          };
+          inherit localVersion;
         };
-        localVersion = "-ophub";
-      };
-    })
-    mainlineVersions);
+      })
+      mainlineVersions);
 
   rockchipSources = {
     "6.1" = {
@@ -33,7 +31,6 @@ let
 
   mkRockchip = series:
     builtins.mapAttrs (ver: source: {
-      config = "kernel-config/release/${series}/config-${ver}";
       inherit source;
       localVersion = "-${series}-ophub";
     })
@@ -43,7 +40,14 @@ in {
     releaseTag = "kernel_stable";
     defaultVersion = "6.12";
     description = "Mainline stable kernels with extra hardware support enabled by ophub (Amlogic/Allwinner/Rockchip)";
-    versions = mkStable;
+    versions = mkMainline "ophub" "-ophub";
+  };
+
+  flippy = {
+    releaseTag = "kernel_flippy";
+    defaultVersion = "6.12";
+    description = "Mainline stable kernels maintained by flippy/unifreq (Amlogic/Allwinner/Rockchip)";
+    versions = mkMainline "unifreq" "-flippy";
   };
 
   rk35xx = {
@@ -58,5 +62,22 @@ in {
     defaultVersion = "6.12";
     description = "Dedicated BSP kernels for Rockchip rk3588";
     versions = mkRockchip "rk3588";
+  };
+
+  s905x4 = {
+    releaseTag = "kernel_s905x4";
+    defaultVersion = "6.18";
+    description = "Dedicated kernels for Amlogic s905x4";
+    versions = {
+      "6.18" = {
+        source = {
+          key = "source-amakergame-6_18";
+          owner = "AmakerGame";
+          repo = "linux-6.18.y";
+        };
+        localVersion = "-meson64";
+      };
+      "7.3" = {};
+    };
   };
 }

@@ -1,14 +1,16 @@
 # ophub-kernel-nix
 
-Nix flake providing all [ophub/kernel](https://github.com/ophub/kernel) series as both prebuilt (`-bin`, no `dev` output) and source-built kernels, exposed for `aarch64-linux` (native) and `x86_64-linux` (cross). Upstream pins and configs are updated by [`scripts/update.py`](./scripts/update.py) from [`series.nix`](./series.nix).
+Nix flake providing all [ophub/kernel](https://github.com/ophub/kernel) series as both prebuilt (`-bin`, no `dev` output) and source-built kernels, exposed for `aarch64-linux` (native) and `x86_64-linux` (cross). Upstream pins are managed by [nvfetcher](https://github.com/berberman/nvfetcher) from [`series.nix`](./series.nix), and kernel configs are extracted directly from the prebuilt release archives.
 
 ## Supported Series
 
 | Series | Versions | Devices |
 | --- | --- | --- |
 | `stable` | `6.1`, `6.6`, `6.12`*, `6.18` | Amlogic / Allwinner / Rockchip |
+| `flippy` | `6.1`, `6.6`, `6.12`*, `6.18` | Amlogic / Allwinner / Rockchip |
 | `rk35xx` | `6.1`, `6.12`* | Rockchip RK3528 / RK3566 / RK3568 |
 | `rk3588` | `6.1`, `6.12`* | Rockchip RK3588 |
+| `s905x4` | `6.18`*, `7.3` (prebuilt only) | Amlogic S905X4 |
 
 `*` = default version for that series.
 
@@ -42,7 +44,7 @@ Import `inputs.ophub-kernel.nixosModules.default` and enable `boot.ophubKernel`:
 
   boot.ophubKernel = {
     enable = true;
-    series = "stable";    # stable | rk35xx | rk3588
+    series = "stable";    # stable | flippy | rk35xx | rk3588 | s905x4
     version = "6.12";     # optional; defaults to the series' defaultVersion
     variant = "prebuilt"; # prebuilt | source
   };
@@ -95,9 +97,9 @@ in
 ## Updating Pins
 
 ```sh
-nix run .#update
-nix run .#update -- -f '^configs$|^prebuilt-'
-nix run .#update -- -f 'configs|prebuilt-stable-6_12|source-ophub-6_12'
+nix run .#update -- --keep-going
+nix run .#update -- -f 'prebuilt-stable-6_12|source-ophub-6_12' --keep-old
+nix build .#nvfetcher-toml && cat result
 ```
 
 `ophub/kernel` drops old patch releases over time, so cache built outputs (e.g. Cachix) if you need older pins to stay reproducible.

@@ -1,5 +1,3 @@
-# Builds ophub kernel sources using nixpkgs' linuxManualConfig,
-# reusing the same vendored .config baseline as the prebuilt variant.
 {
   lib,
   pkgs,
@@ -12,11 +10,7 @@
   extraPatches ? [],
   extraMakeFlags ? [],
   stdenv ? (
-    if lib.versionOlder version "5.15"
-    then pkgs.gcc12Stdenv
-    else if lib.versionOlder version "6.1"
-    then pkgs.gcc13Stdenv
-    else if lib.versionOlder version "6.6"
+    if lib.versionOlder version "6.6"
     then pkgs.gcc14Stdenv
     else pkgs.stdenv
   ),
@@ -29,7 +23,7 @@
   baseKernel = pkgs.linuxManualConfig {
     inherit pname src version modDirVersion stdenv;
     configfile = configFile;
-    allowImportFromDerivation = false;
+    allowImportFromDerivation = true;
     kernelPatches = extraPatches;
     extraMakeFlags = ["LOCALVERSION=${localVersion}"] ++ extraMakeFlags;
     extraMeta = {
@@ -39,21 +33,11 @@
   };
 in
   baseKernel.overrideAttrs (old: {
-    patches =
-      if lib.versionOlder version "5.19"
-      then
-        lib.filter
-        (p: !(lib.hasSuffix "randstruct-provide-seed-5.19.patch" (toString p)))
-        (old.patches or [])
-      else (old.patches or []);
-
     configurePhase = ''
       runHook preConfigure
 
       export buildRoot="$NIX_BUILD_TOP/build"
       mkdir -- "$buildRoot"
-
-      echo "ophub-kernel configurePhase buildRoot=$buildRoot pwd=$PWD"
 
       if [ -f "$buildRoot/.config" ]; then
         echo "Could not write $buildRoot/.config : file exists"

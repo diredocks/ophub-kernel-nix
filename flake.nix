@@ -32,25 +32,28 @@
 
         built = import ./pkgs {pkgs = kernelPkgs;};
 
-        seriesJson = pkgs.writeText "ophub-series.json" (builtins.toJSON series);
+        nvfetcherToml = pkgs.callPackage ./pkgs/nvfetcher-toml.nix {inherit series;};
 
-        updateApp = pkgs.writeShellApplication {
+        updateApp = pkgs.symlinkJoin {
           name = "ophub-kernel-update";
-          runtimeInputs = [pkgs.python3];
-          text = ''
-            OPHUB_SERIES_JSON=${seriesJson} exec python3 ${./scripts/update.py} "$@"
+          paths = [pkgs.nvfetcher];
+          nativeBuildInputs = [pkgs.makeWrapper];
+          postBuild = ''
+            wrapProgram "$out/bin/nvfetcher" \
+              --set-default NIX_PATH "nixpkgs=${pkgs.path}" \
+              --add-flags "-c ${nvfetcherToml}"
           '';
         };
       in {
-        packages = built.packages;
+        packages = built.packages // {nvfetcher-toml = nvfetcherToml;};
         legacyPackages = lib.optionalAttrs (system == "aarch64-linux") built.linuxPackages;
 
         formatter = pkgs.alejandra;
 
         apps.update = {
           type = "app";
-          program = "${updateApp}/bin/ophub-kernel-update";
-          meta.description = "Update ophub kernel sources from series.nix";
+          program = "${updateApp}/bin/nvfetcher";
+          meta.description = "Update ophub kernel sources via nvfetcher (config generated from series.nix)";
         };
       };
 
