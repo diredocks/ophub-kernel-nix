@@ -92,3 +92,9 @@ nix run .#update -- --keep-going
 ```
 
 `ophub/kernel` drops old patch releases over time, so cache built outputs (e.g. Cachix) if you need older pins to stay reproducible.
+
+## TODO
+
+- [ ] Package [`ophub/firmware`](https://github.com/ophub/firmware) for NixOS `hardware.firmware` (WiFi / BT / VPU blobs)
+- [ ] Package extra board DTBs / overlays from [`ophub/amlogic-s9xxx-armbian`](https://github.com/ophub/amlogic-s9xxx-armbian) (`platform-files` / `different-files`)
+- [ ] Package U-Boot / bootloader binaries from [`ophub/u-boot`](https://github.com/ophub/u-boot)
