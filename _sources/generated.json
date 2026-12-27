@@ -1,0 +1,493 @@
+{
+    "prebuilt-flippy-6_1": {
+        "cargoLock": null,
+        "date": null,
+        "extract": {
+            "sha256sums": "sha256-NvZ9QpKDTVrhGkeiX9DaSuK3AB7zkml9kDMtsY9Fw6k=/sha256sums"
+        },
+        "name": "prebuilt-flippy-6_1",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-NvZ9QpKDTVrhGkeiX9DaSuK3AB7zkml9kDMtsY9Fw6k=",
+            "type": "url",
+            "url": "https://github.com/ophub/kernel/releases/download/kernel_flippy/6.1.163.tar.gz"
+        },
+        "version": "6.1.163"
+    },
+    "prebuilt-flippy-6_12": {
+        "cargoLock": null,
+        "date": null,
+        "extract": {
+            "sha256sums": "sha256-iad08w79qf29AlSywI11JB+ZXXB4kBYQIqfXHGDgjGY=/sha256sums"
+        },
+        "name": "prebuilt-flippy-6_12",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-iad08w79qf29AlSywI11JB+ZXXB4kBYQIqfXHGDgjGY=",
+            "type": "url",
+            "url": "https://github.com/ophub/kernel/releases/download/kernel_flippy/6.12.123.tar.gz"
+        },
+        "version": "6.12.123"
+    },
+    "prebuilt-flippy-6_18": {
+        "cargoLock": null,
+        "date": null,
+        "extract": {
+            "sha256sums": "sha256-NipSIfzmNWl9jBUsdYUen3GNqFIdhWvzqFfeWJaQigQ=/sha256sums"
+        },
+        "name": "prebuilt-flippy-6_18",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-NipSIfzmNWl9jBUsdYUen3GNqFIdhWvzqFfeWJaQigQ=",
+            "type": "url",
+            "url": "https://github.com/ophub/kernel/releases/download/kernel_flippy/6.18.71.tar.gz"
+        },
+        "version": "6.18.71"
+    },
+    "prebuilt-flippy-6_6": {
+        "cargoLock": null,
+        "date": null,
+        "extract": {
+            "sha256sums": "sha256-H1vHqCxVPiGDHgRod2jmkwUnbQ_Gg52lnWiamsTuxgs=/sha256sums"
+        },
+        "name": "prebuilt-flippy-6_6",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-H1vHqCxVPiGDHgRod2jmkwUnbQ/Gg52lnWiamsTuxgs=",
+            "type": "url",
+            "url": "https://github.com/ophub/kernel/releases/download/kernel_flippy/6.6.124.tar.gz"
+        },
+        "version": "6.6.124"
+    },
+    "prebuilt-rk3588-6_1": {
+        "cargoLock": null,
+        "date": null,
+        "extract": {
+            "sha256sums": "sha256-WwPm7npoGFsm_cZYn_aeZgxGWEZ3BrxqGdIFnBM+s6w=/sha256sums"
+        },
+        "name": "prebuilt-rk3588-6_1",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-WwPm7npoGFsm/cZYn/aeZgxGWEZ3BrxqGdIFnBM+s6w=",
+            "type": "url",
+            "url": "https://github.com/ophub/kernel/releases/download/kernel_rk3588/6.1.174.tar.gz"
+        },
+        "version": "6.1.174"
+    },
+    "prebuilt-rk3588-6_12": {
+        "cargoLock": null,
+        "date": null,
+        "extract": {
+            "sha256sums": "sha256-GPRu5vea4AwO69uMuQG4NSWb7rS77Pzdw46U_Geefuo=/sha256sums"
+        },
+        "name": "prebuilt-rk3588-6_12",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-GPRu5vea4AwO69uMuQG4NSWb7rS77Pzdw46U/Geefuo=",
+            "type": "url",
+            "url": "https://github.com/ophub/kernel/releases/download/kernel_rk3588/6.12.81.tar.gz"
+        },
+        "version": "6.12.81"
+    },
+    "prebuilt-rk35xx-6_1": {
+        "cargoLock": null,
+        "date": null,
+        "extract": {
+            "sha256sums": "sha256-Cd558HmETRyBOkTBNDQ3OD3IUxVa1ydZew7dS97Vm7Q=/sha256sums"
+        },
+        "name": "prebuilt-rk35xx-6_1",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-Cd558HmETRyBOkTBNDQ3OD3IUxVa1ydZew7dS97Vm7Q=",
+            "type": "url",
+            "url": "https://github.com/ophub/kernel/releases/download/kernel_rk35xx/6.1.174.tar.gz"
+        },
+        "version": "6.1.174"
+    },
+    "prebuilt-rk35xx-6_12": {
+        "cargoLock": null,
+        "date": null,
+        "extract": {
+            "sha256sums": "sha256-uUYC72zuOkjl4NAEdSxbvJdE7M3mNypOMpjymC9pqWE=/sha256sums"
+        },
+        "name": "prebuilt-rk35xx-6_12",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-uUYC72zuOkjl4NAEdSxbvJdE7M3mNypOMpjymC9pqWE=",
+            "type": "url",
+            "url": "https://github.com/ophub/kernel/releases/download/kernel_rk35xx/6.12.81.tar.gz"
+        },
+        "version": "6.12.81"
+    },
+    "prebuilt-s905x4-6_18": {
+        "cargoLock": null,
+        "date": null,
+        "extract": {
+            "sha256sums": "sha256-Z1k+aos0frHjZ0Uu8AsSG7ofQxw1Wvhj9P3Z9ru7R9Y=/sha256sums"
+        },
+        "name": "prebuilt-s905x4-6_18",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-Z1k+aos0frHjZ0Uu8AsSG7ofQxw1Wvhj9P3Z9ru7R9Y=",
+            "type": "url",
+            "url": "https://github.com/ophub/kernel/releases/download/kernel_s905x4/6.18.64.tar.gz"
+        },
+        "version": "6.18.64"
+    },
+    "prebuilt-s905x4-7_3": {
+        "cargoLock": null,
+        "date": null,
+        "extract": {
+            "sha256sums": "sha256-5e2lezpJTeEcEYOR_4GAZnqODziVLZwoqa3Paij4CU8=/sha256sums"
+        },
+        "name": "prebuilt-s905x4-7_3",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-5e2lezpJTeEcEYOR/4GAZnqODziVLZwoqa3Paij4CU8=",
+            "type": "url",
+            "url": "https://github.com/ophub/kernel/releases/download/kernel_s905x4/7.3.9.tar.gz"
+        },
+        "version": "7.3.9"
+    },
+    "prebuilt-stable-6_1": {
+        "cargoLock": null,
+        "date": null,
+        "extract": {
+            "sha256sums": "sha256-uHp6i9_CyGjAUpKvoiVmbP9UhnwTDQjOkQ5YFEnAp1Y=/sha256sums"
+        },
+        "name": "prebuilt-stable-6_1",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-uHp6i9/CyGjAUpKvoiVmbP9UhnwTDQjOkQ5YFEnAp1Y=",
+            "type": "url",
+            "url": "https://github.com/ophub/kernel/releases/download/kernel_stable/6.1.196.tar.gz"
+        },
+        "version": "6.1.196"
+    },
+    "prebuilt-stable-6_12": {
+        "cargoLock": null,
+        "date": null,
+        "extract": {
+            "sha256sums": "sha256-zBjDVkMkoXkki03nOiulPw3jKvygb6_p6zuDyxwT8lo=/sha256sums"
+        },
+        "name": "prebuilt-stable-6_12",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-zBjDVkMkoXkki03nOiulPw3jKvygb6/p6zuDyxwT8lo=",
+            "type": "url",
+            "url": "https://github.com/ophub/kernel/releases/download/kernel_stable/6.12.123.tar.gz"
+        },
+        "version": "6.12.123"
+    },
+    "prebuilt-stable-6_18": {
+        "cargoLock": null,
+        "date": null,
+        "extract": {
+            "sha256sums": "sha256-1sTQJwzC7v8F4iyZK1DAE4E12Ud0XWacwnk49+wxHnM=/sha256sums"
+        },
+        "name": "prebuilt-stable-6_18",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-1sTQJwzC7v8F4iyZK1DAE4E12Ud0XWacwnk49+wxHnM=",
+            "type": "url",
+            "url": "https://github.com/ophub/kernel/releases/download/kernel_stable/6.18.71.tar.gz"
+        },
+        "version": "6.18.71"
+    },
+    "prebuilt-stable-6_6": {
+        "cargoLock": null,
+        "date": null,
+        "extract": {
+            "sha256sums": "sha256-aZjsl0GY2nv0Im+vUOQmhSFzPu9e0H0+y_4BRYjkelw=/sha256sums"
+        },
+        "name": "prebuilt-stable-6_6",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-aZjsl0GY2nv0Im+vUOQmhSFzPu9e0H0+y/4BRYjkelw=",
+            "type": "url",
+            "url": "https://github.com/ophub/kernel/releases/download/kernel_stable/6.6.166.tar.gz"
+        },
+        "version": "6.6.166"
+    },
+    "source-amakergame-6_18": {
+        "cargoLock": null,
+        "date": "2026-11-20",
+        "extract": {
+            "Makefile": "sha256-PNLC9oa0vxSwcFL90Zt2VLbCHmPVx2H4uuCgqKQ+K4I=/Makefile"
+        },
+        "name": "source-amakergame-6_18",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "deepClone": false,
+            "fetchSubmodules": false,
+            "leaveDotGit": false,
+            "name": null,
+            "owner": "AmakerGame",
+            "repo": "linux-6.18.y",
+            "rev": "aa69b89ea54f1ec5b9cfc67a0ef429f202d258a1",
+            "sha256": "sha256-PNLC9oa0vxSwcFL90Zt2VLbCHmPVx2H4uuCgqKQ+K4I=",
+            "sparseCheckout": [],
+            "type": "github"
+        },
+        "version": "aa69b89ea54f1ec5b9cfc67a0ef429f202d258a1"
+    },
+    "source-ophub-6_1": {
+        "cargoLock": null,
+        "date": "2026-12-20",
+        "extract": {
+            "Makefile": "sha256-poTfspD98KJjvvHIffZLcqENWIOW5wlJgZP2MDnribQ=/Makefile"
+        },
+        "name": "source-ophub-6_1",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "deepClone": false,
+            "fetchSubmodules": false,
+            "leaveDotGit": false,
+            "name": null,
+            "owner": "ophub",
+            "repo": "linux-6.1.y",
+            "rev": "304dad698eb8ebc3ff450979c2d94cac36991b14",
+            "sha256": "sha256-poTfspD98KJjvvHIffZLcqENWIOW5wlJgZP2MDnribQ=",
+            "sparseCheckout": [],
+            "type": "github"
+        },
+        "version": "304dad698eb8ebc3ff450979c2d94cac36991b14"
+    },
+    "source-ophub-6_1-rockchip": {
+        "cargoLock": null,
+        "date": "2026-12-17",
+        "extract": {
+            "Makefile": "sha256-AwBfkDcO32vCyyrZl7Yw_oE5jRj7FkRYthgHFsICFFo=/Makefile"
+        },
+        "name": "source-ophub-6_1-rockchip",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "deepClone": false,
+            "fetchSubmodules": false,
+            "leaveDotGit": false,
+            "name": null,
+            "owner": "ophub",
+            "repo": "linux-6.1.y-rockchip",
+            "rev": "885e0bf86ec2e871e9bc612cd17a595b7d22d419",
+            "sha256": "sha256-AwBfkDcO32vCyyrZl7Yw/oE5jRj7FkRYthgHFsICFFo=",
+            "sparseCheckout": [],
+            "type": "github"
+        },
+        "version": "885e0bf86ec2e871e9bc612cd17a595b7d22d419"
+    },
+    "source-ophub-6_12": {
+        "cargoLock": null,
+        "date": "2026-12-20",
+        "extract": {
+            "Makefile": "sha256-ll26+xL0qXUGzEmI+KF1CkkwXbxarbcBfzEG8jmVof0=/Makefile"
+        },
+        "name": "source-ophub-6_12",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "deepClone": false,
+            "fetchSubmodules": false,
+            "leaveDotGit": false,
+            "name": null,
+            "owner": "ophub",
+            "repo": "linux-6.12.y",
+            "rev": "9a91fac1f1291687e1bd23864fab956212806988",
+            "sha256": "sha256-ll26+xL0qXUGzEmI+KF1CkkwXbxarbcBfzEG8jmVof0=",
+            "sparseCheckout": [],
+            "type": "github"
+        },
+        "version": "9a91fac1f1291687e1bd23864fab956212806988"
+    },
+    "source-ophub-6_12-rockchip": {
+        "cargoLock": null,
+        "date": "2026-12-27",
+        "extract": {
+            "Makefile": "sha256-r1FIkYCNOqHaO5hjlzpxjUf1cx6sGK0yD3xS5WVKcjw=/Makefile"
+        },
+        "name": "source-ophub-6_12-rockchip",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "deepClone": false,
+            "fetchSubmodules": false,
+            "leaveDotGit": false,
+            "name": null,
+            "owner": "ophub",
+            "repo": "linux-6.12.y-rockchip",
+            "rev": "8503f145084ef0f3a9260f6ca77e767a66baef59",
+            "sha256": "sha256-r1FIkYCNOqHaO5hjlzpxjUf1cx6sGK0yD3xS5WVKcjw=",
+            "sparseCheckout": [],
+            "type": "github"
+        },
+        "version": "8503f145084ef0f3a9260f6ca77e767a66baef59"
+    },
+    "source-ophub-6_18": {
+        "cargoLock": null,
+        "date": "2026-12-27",
+        "extract": {
+            "Makefile": "sha256-Yx+F1FPBlvh0ahvz1OTkv3RcEHyJNrzJH2Kg_sgVqF0=/Makefile"
+        },
+        "name": "source-ophub-6_18",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "deepClone": false,
+            "fetchSubmodules": false,
+            "leaveDotGit": false,
+            "name": null,
+            "owner": "ophub",
+            "repo": "linux-6.18.y",
+            "rev": "73acfdb79fff8cbf94e75f49b0c5ddeea3900323",
+            "sha256": "sha256-Yx+F1FPBlvh0ahvz1OTkv3RcEHyJNrzJH2Kg/sgVqF0=",
+            "sparseCheckout": [],
+            "type": "github"
+        },
+        "version": "73acfdb79fff8cbf94e75f49b0c5ddeea3900323"
+    },
+    "source-ophub-6_6": {
+        "cargoLock": null,
+        "date": "2026-12-20",
+        "extract": {
+            "Makefile": "sha256-hKngP17Rb003QhnhE3uMq8kv4VN302yMKAsGRYZXrII=/Makefile"
+        },
+        "name": "source-ophub-6_6",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "deepClone": false,
+            "fetchSubmodules": false,
+            "leaveDotGit": false,
+            "name": null,
+            "owner": "ophub",
+            "repo": "linux-6.6.y",
+            "rev": "ce4469c8d6ed720ee3908cac54684af5e2b1b6c0",
+            "sha256": "sha256-hKngP17Rb003QhnhE3uMq8kv4VN302yMKAsGRYZXrII=",
+            "sparseCheckout": [],
+            "type": "github"
+        },
+        "version": "ce4469c8d6ed720ee3908cac54684af5e2b1b6c0"
+    },
+    "source-unifreq-6_1": {
+        "cargoLock": null,
+        "date": "2026-12-20",
+        "extract": {
+            "Makefile": "sha256-poTfspD98KJjvvHIffZLcqENWIOW5wlJgZP2MDnribQ=/Makefile"
+        },
+        "name": "source-unifreq-6_1",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "deepClone": false,
+            "fetchSubmodules": false,
+            "leaveDotGit": false,
+            "name": null,
+            "owner": "unifreq",
+            "repo": "linux-6.1.y",
+            "rev": "304dad698eb8ebc3ff450979c2d94cac36991b14",
+            "sha256": "sha256-poTfspD98KJjvvHIffZLcqENWIOW5wlJgZP2MDnribQ=",
+            "sparseCheckout": [],
+            "type": "github"
+        },
+        "version": "304dad698eb8ebc3ff450979c2d94cac36991b14"
+    },
+    "source-unifreq-6_12": {
+        "cargoLock": null,
+        "date": "2026-12-20",
+        "extract": {
+            "Makefile": "sha256-ll26+xL0qXUGzEmI+KF1CkkwXbxarbcBfzEG8jmVof0=/Makefile"
+        },
+        "name": "source-unifreq-6_12",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "deepClone": false,
+            "fetchSubmodules": false,
+            "leaveDotGit": false,
+            "name": null,
+            "owner": "unifreq",
+            "repo": "linux-6.12.y",
+            "rev": "9a91fac1f1291687e1bd23864fab956212806988",
+            "sha256": "sha256-ll26+xL0qXUGzEmI+KF1CkkwXbxarbcBfzEG8jmVof0=",
+            "sparseCheckout": [],
+            "type": "github"
+        },
+        "version": "9a91fac1f1291687e1bd23864fab956212806988"
+    },
+    "source-unifreq-6_18": {
+        "cargoLock": null,
+        "date": "2026-12-24",
+        "extract": {
+            "Makefile": "sha256-qvLIocso6DCOFdscu5nhC2FzkOJD8l+emlwOmyVsIjk=/Makefile"
+        },
+        "name": "source-unifreq-6_18",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "deepClone": false,
+            "fetchSubmodules": false,
+            "leaveDotGit": false,
+            "name": null,
+            "owner": "unifreq",
+            "repo": "linux-6.18.y",
+            "rev": "c87d3a2dbb2799f630b348c1ed9c8830005c32a5",
+            "sha256": "sha256-qvLIocso6DCOFdscu5nhC2FzkOJD8l+emlwOmyVsIjk=",
+            "sparseCheckout": [],
+            "type": "github"
+        },
+        "version": "c87d3a2dbb2799f630b348c1ed9c8830005c32a5"
+    },
+    "source-unifreq-6_6": {
+        "cargoLock": null,
+        "date": "2026-12-20",
+        "extract": {
+            "Makefile": "sha256-hKngP17Rb003QhnhE3uMq8kv4VN302yMKAsGRYZXrII=/Makefile"
+        },
+        "name": "source-unifreq-6_6",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "deepClone": false,
+            "fetchSubmodules": false,
+            "leaveDotGit": false,
+            "name": null,
+            "owner": "unifreq",
+            "repo": "linux-6.6.y",
+            "rev": "ce4469c8d6ed720ee3908cac54684af5e2b1b6c0",
+            "sha256": "sha256-hKngP17Rb003QhnhE3uMq8kv4VN302yMKAsGRYZXrII=",
+            "sparseCheckout": [],
+            "type": "github"
+        },
+        "version": "ce4469c8d6ed720ee3908cac54684af5e2b1b6c0"
+    }
+}

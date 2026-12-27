@@ -1,0 +1,16 @@
+{
+  "prebuilt-flippy-6_1": "sha256-NvZ9QpKDTVrhGkeiX9DaSuK3AB7zkml9kDMtsY9Fw6k=",
+  "prebuilt-flippy-6_12": "sha256-iad08w79qf29AlSywI11JB+ZXXB4kBYQIqfXHGDgjGY=",
+  "prebuilt-flippy-6_18": "sha256-NipSIfzmNWl9jBUsdYUen3GNqFIdhWvzqFfeWJaQigQ=",
+  "prebuilt-flippy-6_6": "sha256-H1vHqCxVPiGDHgRod2jmkwUnbQ/Gg52lnWiamsTuxgs=",
+  "prebuilt-rk3588-6_1": "sha256-WwPm7npoGFsm/cZYn/aeZgxGWEZ3BrxqGdIFnBM+s6w=",
+  "prebuilt-rk3588-6_12": "sha256-GPRu5vea4AwO69uMuQG4NSWb7rS77Pzdw46U/Geefuo=",
+  "prebuilt-rk35xx-6_1": "sha256-Cd558HmETRyBOkTBNDQ3OD3IUxVa1ydZew7dS97Vm7Q=",
+  "prebuilt-rk35xx-6_12": "sha256-uUYC72zuOkjl4NAEdSxbvJdE7M3mNypOMpjymC9pqWE=",
+  "prebuilt-s905x4-6_18": "sha256-Z1k+aos0frHjZ0Uu8AsSG7ofQxw1Wvhj9P3Z9ru7R9Y=",
+  "prebuilt-s905x4-7_3": "sha256-5e2lezpJTeEcEYOR/4GAZnqODziVLZwoqa3Paij4CU8=",
+  "prebuilt-stable-6_1": "sha256-uHp6i9/CyGjAUpKvoiVmbP9UhnwTDQjOkQ5YFEnAp1Y=",
+  "prebuilt-stable-6_12": "sha256-zBjDVkMkoXkki03nOiulPw3jKvygb6/p6zuDyxwT8lo=",
+  "prebuilt-stable-6_18": "sha256-1sTQJwzC7v8F4iyZK1DAE4E12Ud0XWacwnk49+wxHnM=",
+  "prebuilt-stable-6_6": "sha256-aZjsl0GY2nv0Im+vUOQmhSFzPu9e0H0+y/4BRYjkelw="
+}
