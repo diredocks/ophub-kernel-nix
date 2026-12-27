@@ -38,6 +38,15 @@ jobs:
           extra_nix_config: |
             experimental-features = nix-command flakes
 
+      - name: Cache nvfetcher shake DB
+        uses: actions/cache@v4
+        with:
+          path: .shake
+          key: nvfetcher-shake-${{ hashFiles('series.nix', 'pkgs/nvfetcher-toml.nix') }}-${{ github.run_id }}
+          restore-keys: |
+            nvfetcher-shake-${{ hashFiles('series.nix', 'pkgs/nvfetcher-toml.nix') }}-
+            nvfetcher-shake-
+
       - name: Run nvfetcher
         run: |
           filter="${{ inputs.filter }}"
