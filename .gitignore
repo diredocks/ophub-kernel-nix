@@ -3,7 +3,7 @@
 /result-*
 
 # nvfetcher local secrets / cache / manually generated config
-# (`_sources/` must stay tracked because Nix flakes require it.)
+# (`_sources/` and `_configs/` must stay tracked because Nix flakes require them.)
 keyfile.toml
 .shake/
 /nvfetcher.toml

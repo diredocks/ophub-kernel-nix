@@ -23,7 +23,7 @@
   baseKernel = pkgs.linuxManualConfig {
     inherit pname src version modDirVersion stdenv;
     configfile = configFile;
-    allowImportFromDerivation = true;
+    allowImportFromDerivation = false;
     kernelPatches = extraPatches;
     extraMakeFlags = ["LOCALVERSION=${localVersion}"] ++ extraMakeFlags;
     extraMeta = {

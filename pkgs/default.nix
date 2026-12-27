@@ -12,13 +12,6 @@
     then pkgs.callPackage ../_sources/generated.nix {}
     else {};
 
-  extractConfig = name: src: modDirVersion:
-    pkgs.buildPackages.runCommand "${name}-config" {} ''
-      tar -xOzf "${src}" --wildcards --occurrence=1 "*boot-${modDirVersion}.tar.gz" > boot.tar.gz
-      tar -xOzf boot.tar.gz --wildcards --occurrence=1 "*config-${modDirVersion}" > "$out"
-      test -s "$out"
-    '';
-
   parseModDirVersion = path: let
     lines = lib.splitString "\n" (builtins.readFile path);
     matches = lib.filter (m: m != null) (map (l: lib.match ".*boot-([^[:space:]]+)\\.tar\\.gz[[:space:]]*" l) lines);
@@ -42,7 +35,9 @@
   in
     assert major != "" && patchlevel != "" && sublevel != ""; "${major}.${patchlevel}.${sublevel}${extra}";
 
-  buildPrebuilt = series: releaseTag: verAttr: modDirVersion: configFile: prebuiltSrc:
+  buildPrebuilt = series: releaseTag: verAttr: configFile: prebuiltSrc: let
+    modDirVersion = parseModDirVersion prebuiltSrc.extract.sha256sums;
+  in
     mkPrebuilt {
       pname = "linux-ophub-${series}-${verAttr}-bin";
       inherit (prebuiltSrc) src version;
@@ -78,18 +73,19 @@
     verAttr = verToAttr ver;
     prebuiltKey = "prebuilt-${series}-${verAttr}";
     prebuiltSrc = sources.${prebuiltKey} or {};
-    hasPrebuilt = prebuiltSrc ? src && (prebuiltSrc.extract or {}) ? sha256sums;
-    modDirVersion = parseModDirVersion prebuiltSrc.extract.sha256sums;
-    configFile = extractConfig prebuiltKey prebuiltSrc.src modDirVersion;
+    configFile = ../_configs + "/${prebuiltKey}";
+    hasConfig = builtins.pathExists configFile;
+
+    hasPrebuilt = hasConfig && prebuiltSrc ? src && (prebuiltSrc.extract or {}) ? sha256sums;
 
     srcEntry =
       if entry ? source
       then sources.${entry.source.key} or {}
       else {};
-    hasSource = hasPrebuilt && entry ? source && srcEntry ? src && (srcEntry.extract or {}) ? Makefile;
+    hasSource = hasConfig && entry ? source && srcEntry ? src && (srcEntry.extract or {}) ? Makefile;
   in
     lib.optionalAttrs hasPrebuilt {
-      "linux-${series}-${verAttr}-bin" = buildPrebuilt series releaseTag verAttr modDirVersion configFile prebuiltSrc;
+      "linux-${series}-${verAttr}-bin" = buildPrebuilt series releaseTag verAttr configFile prebuiltSrc;
     }
     // lib.optionalAttrs hasSource {
       "linux-${series}-${verAttr}" = buildSource series verAttr configFile entry srcEntry;

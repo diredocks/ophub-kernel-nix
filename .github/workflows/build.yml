@@ -34,7 +34,7 @@ jobs:
             experimental-features = nix-command flakes
 
       - name: Run nix flake check
-        run: nix flake check
+        run: nix flake check --no-build
 
       - name: Prepare build matrix
         id: set-matrix

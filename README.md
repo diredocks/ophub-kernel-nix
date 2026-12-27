@@ -1,6 +1,6 @@
 # ophub-kernel-nix
 
-Prebuilt (`-bin`) and source-built [ophub/kernel](https://github.com/ophub/kernel) Linux kernels for `aarch64-linux` (native) and `x86_64-linux` (cross), pinned with [nvfetcher](https://github.com/berberman/nvfetcher) from [`series.nix`](./series.nix). Kernel configs are extracted from the prebuilt release archives.
+Prebuilt (`-bin`) and source-built [ophub/kernel](https://github.com/ophub/kernel) Linux kernels for `aarch64-linux` (native) and `x86_64-linux` (cross), pinned with [nvfetcher](https://github.com/berberman/nvfetcher) from [`series.nix`](./series.nix). Kernel configs are extracted into `_configs/` by [`scripts/extract-configs.sh`](./scripts/extract-configs.sh).
 
 ## Supported Series
 
@@ -88,6 +88,7 @@ Also exports `lib.mkPrebuiltKernel` and `lib.series`.
 
 ```sh
 nix run .#update -- --keep-going
+./scripts/extract-configs.sh
 ```
 
 `ophub/kernel` drops old patch releases over time, so cache built outputs (e.g. Cachix) if you need older pins to stay reproducible.
