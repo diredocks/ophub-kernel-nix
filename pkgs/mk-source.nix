@@ -46,6 +46,8 @@ in
       install -m 0644 ${configFile} "$buildRoot/.config"
       # Prevent double localVersion (matches ophub's armbian_compile_kernel.sh)
       sed -i 's|^CONFIG_LOCALVERSION=.*|CONFIG_LOCALVERSION=""|' "$buildRoot/.config"
+      # buildFlags builds uncompressed `Image`, so `make install` must not look for `Image.gz`
+      sed -i 's|^CONFIG_COMPRESSED_INSTALL=y|# CONFIG_COMPRESSED_INSTALL is not set|' "$buildRoot/.config"
 
       make "''${makeFlags[@]}" olddefconfig
       runHook postConfigure
