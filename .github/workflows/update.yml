@@ -39,7 +39,7 @@ jobs:
             experimental-features = nix-command flakes
 
       - name: Cache nvfetcher shake DB
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: .shake
           key: nvfetcher-shake-${{ hashFiles('series.nix', 'pkgs/nvfetcher-toml.nix') }}-${{ github.run_id }}
@@ -67,7 +67,7 @@ jobs:
       - name: Check flake
         run: |
           git add _sources
-          nix flake check --no-build
+          nix flake check
 
       - name: Create Pull Request
         uses: peter-evans/create-pull-request@v8
