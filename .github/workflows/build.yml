@@ -3,6 +3,10 @@ name: Build and Check
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - "README.md"
+      - ".github/workflows/update.yml"
+      - "scripts/**"
   workflow_dispatch:
     inputs:
       target:
