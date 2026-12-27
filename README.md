@@ -1,6 +1,6 @@
 # ophub-kernel-nix
 
-Nix flake providing all [ophub/kernel](https://github.com/ophub/kernel) series as both prebuilt (`-bin`, no `dev` output) and source-built kernels, exposed for `aarch64-linux` (native) and `x86_64-linux` (cross). Upstream pins are managed by [nvfetcher](https://github.com/berberman/nvfetcher) from [`series.nix`](./series.nix), and kernel configs are extracted directly from the prebuilt release archives.
+Prebuilt (`-bin`) and source-built [ophub/kernel](https://github.com/ophub/kernel) Linux kernels for `aarch64-linux` (native) and `x86_64-linux` (cross), pinned with [nvfetcher](https://github.com/berberman/nvfetcher) from [`series.nix`](./series.nix). Kernel configs are extracted from the prebuilt release archives.
 
 ## Supported Series
 
@@ -12,20 +12,18 @@ Nix flake providing all [ophub/kernel](https://github.com/ophub/kernel) series a
 | `rk3588` | `6.1`, `6.12`* | Rockchip RK3588 |
 | `s905x4` | `6.18`*, `7.3` (prebuilt only) | Amlogic S905X4 |
 
-`*` = default version for that series.
+`*` = default version.
 
 ## Naming
 
-`packages.<system>` (kernel derivations) and `legacyPackages.<system>` (`linuxPackagesFor` sets) share the same names:
+`packages.<system>` and `legacyPackages.<system>` (`linuxPackagesFor`) use the same names:
 
-- Prebuilt: `linux-<series>-<ver>-bin` (e.g. `linux-stable-6_12-bin`, also `default`)
-- Source-built: `linux-<series>-<ver>` (e.g. `linux-stable-6_12`)
+- Prebuilt (no `dev` output): `linux-<series>-<ver>-bin` (default: `linux-stable-6_12-bin`)
+- Source: `linux-<series>-<ver>`
 
 ## Usage
 
-### NixOS Module (Recommended)
-
-Add `ophub-kernel-nix` to your `flake.nix` inputs (omit `inputs.nixpkgs.follows` to preserve binary cache hits):
+### NixOS Module
 
 ```nix
 {
@@ -36,43 +34,35 @@ Add `ophub-kernel-nix` to your `flake.nix` inputs (omit `inputs.nixpkgs.follows`
 }
 ```
 
-Import `inputs.ophub-kernel.nixosModules.default` and enable `boot.ophubKernel`:
-
 ```nix
 {inputs, ...}: {
   imports = [inputs.ophub-kernel.nixosModules.default];
 
   boot.ophubKernel = {
     enable = true;
-    series = "stable";    # stable | flippy | rk35xx | rk3588 | s905x4
-    version = "6.12";     # optional; defaults to the series' defaultVersion
+    series = "stable";
+    version = "6.12";     # optional
     variant = "prebuilt"; # prebuilt | source
   };
 }
 ```
 
-When `variant = "prebuilt"`, the module sets `boot.supportedFilesystems.zfs = lib.mkDefault false` and `boot.initrd.allowMissingModules = lib.mkDefault true`.
+For `prebuilt`, the module defaults `boot.supportedFilesystems.zfs = false` and `boot.initrd.allowMissingModules = true`.
 
-### Direct `legacyPackages`
+### `legacyPackages`
 
 ```nix
-# Prebuilt
 boot.kernelPackages = inputs.ophub-kernel.legacyPackages.${pkgs.stdenv.hostPlatform.system}.linux-stable-6_12-bin;
-
-# Source-built
-boot.kernelPackages = inputs.ophub-kernel.legacyPackages.${pkgs.stdenv.hostPlatform.system}.linux-stable-6_12;
 ```
 
 ### Overlay
 
 ```nix
 nixpkgs.overlays = [inputs.ophub-kernel.overlays.default];
-# Exposes:
-#   pkgs.ophubKernels.packages.linux-stable-6_12-bin
-#   pkgs.ophubKernels.linuxPackages.linux-stable-6_12-bin
+# pkgs.ophubKernels.{packages,linuxPackages}.<name>
 ```
 
-### Custom Builders via `lib`
+### Custom Builders (`lib`)
 
 ```nix
 let
@@ -92,14 +82,12 @@ in
   pkgs.linuxPackagesFor myKernel
 ```
 
-`inputs.ophub-kernel.lib.mkPrebuiltKernel pkgs { pname = ...; src = pkgs.fetchurl { ... }; version = ...; modDirVersion = ...; configFile = ...; }` and `inputs.ophub-kernel.lib.series` are also exported.
+Also exports `lib.mkPrebuiltKernel` and `lib.series`.
 
 ## Updating Pins
 
 ```sh
 nix run .#update -- --keep-going
-nix run .#update -- -f 'prebuilt-stable-6_12|source-ophub-6_12' --keep-old
-nix build .#nvfetcher-toml && cat result
 ```
 
 `ophub/kernel` drops old patch releases over time, so cache built outputs (e.g. Cachix) if you need older pins to stay reproducible.
