@@ -218,11 +218,11 @@
   };
   source-ophub-6_12-rockchip = {
     pname = "source-ophub-6_12-rockchip";
-    version = "8503f145084ef0f3a9260f6ca77e767a66baef59";
+    version = "2d365fe21960acbb40c0c478d980e652eebc413a";
     src = fetchFromGitHub {
       owner = "ophub";
       repo = "linux-6.12.y-rockchip";
-      rev = "8503f145084ef0f3a9260f6ca77e767a66baef59";
+      rev = "2d365fe21960acbb40c0c478d980e652eebc413a";
       fetchSubmodules = false;
       sha256 = "sha256-r1FIkYCNOqHaO5hjlzpxjUf1cx6sGK0yD3xS5WVKcjw=";
     };
@@ -232,11 +232,11 @@
   };
   source-ophub-6_18 = {
     pname = "source-ophub-6_18";
-    version = "73acfdb79fff8cbf94e75f49b0c5ddeea3900323";
+    version = "46e6465709f21a16b3dd5abd66d9ee55e0098913";
     src = fetchFromGitHub {
       owner = "ophub";
       repo = "linux-6.18.y";
-      rev = "73acfdb79fff8cbf94e75f49b0c5ddeea3900323";
+      rev = "46e6465709f21a16b3dd5abd66d9ee55e0098913";
       fetchSubmodules = false;
       sha256 = "sha256-Yx+F1FPBlvh0ahvz1OTkv3RcEHyJNrzJH2Kg/sgVqF0=";
     };
@@ -288,17 +288,17 @@
   };
   source-unifreq-6_18 = {
     pname = "source-unifreq-6_18";
-    version = "c87d3a2dbb2799f630b348c1ed9c8830005c32a5";
+    version = "46e6465709f21a16b3dd5abd66d9ee55e0098913";
     src = fetchFromGitHub {
       owner = "unifreq";
       repo = "linux-6.18.y";
-      rev = "c87d3a2dbb2799f630b348c1ed9c8830005c32a5";
+      rev = "46e6465709f21a16b3dd5abd66d9ee55e0098913";
       fetchSubmodules = false;
-      sha256 = "sha256-qvLIocso6DCOFdscu5nhC2FzkOJD8l+emlwOmyVsIjk=";
+      sha256 = "sha256-Yx+F1FPBlvh0ahvz1OTkv3RcEHyJNrzJH2Kg/sgVqF0=";
     };
     extract = {
-      Makefile = ./. + "/sha256-qvLIocso6DCOFdscu5nhC2FzkOJD8l+emlwOmyVsIjk=/Makefile";
-    };date = "2026-12-24";
+      Makefile = ./. + "/sha256-Yx+F1FPBlvh0ahvz1OTkv3RcEHyJNrzJH2Kg_sgVqF0=/Makefile";
+    };date = "2026-12-27";
   };
   source-unifreq-6_6 = {
     pname = "source-unifreq-6_6";
